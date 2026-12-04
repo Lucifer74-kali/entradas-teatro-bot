@@ -1,0 +1,58 @@
+name: Vigilar entradas del Teatre Principal de Castelló
+
+# Bot «EntradasTeatro Lucifer». Cada ejecución vigila durante casi 6 horas (comprueba cada minuto la
+# programación y la taquilla online del IVC) y, al terminar, se vuelve a lanzar sola. El «schedule» se queda
+# solo como respaldo para arrancarla si alguna vez se para.
+on:
+  schedule:
+    - cron: "17,47 * * * *"   # respaldo: si no hay ninguna en marcha, arranca una
+  workflow_dispatch:           # botón "Run workflow" para lanzarlo a mano
+
+permissions:
+  contents: write              # para guardar state.json en el repositorio
+  actions: write               # para volver a lanzarse sola al terminar
+
+concurrency:
+  group: vigilar
+  cancel-in-progress: false
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Vigilar (cada minuto durante ~5 h 40 min)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          REMINDER_MINUTES: "60"
+        run: |
+          git config user.name "entradas-teatro-bot"
+          git config user.email "entradas-teatro-bot@users.noreply.github.com"
+          fin=$(( $(date +%s) + 340*60 ))
+          while [ "$(date +%s)" -lt "$fin" ]; do
+            python teatro_bot.py || echo "Error en la comprobación; sigo"
+            if [ -n "$(git status --porcelain state.json)" ]; then
+              git add state.json
+              git commit -q -m "Teatro: actualizar estado"
+              for i in 1 2 3 4 5; do
+                git pull -q --rebase origin main && git push -q origin HEAD:main && break
+                sleep 5
+              done
+            fi
+            sleep 60
+          done
+
+      - name: Volver a lanzarse
+        if: ${{ !cancelled() }}   # si la cancelas a mano, no se vuelve a lanzar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/vigilar.yml/dispatches" -f ref=main

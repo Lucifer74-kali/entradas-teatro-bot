@@ -1,0 +1,65 @@
+name: Compilar APK EntradasTeatro
+
+# Compila la app «EntradasTeatro» para Android y la publica en
+# https://github.com/Lucifer74-kali/entradas-teatro-bot/releases/download/apk/EntradasTeatro.apk
+on:
+  push:
+    branches: [main]
+    paths: ["android/**", ".github/workflows/compilar-apk.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: compilar-apk
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      # Siempre la misma clave de firma: así cada versión nueva se instala encima de la anterior.
+      - name: Recuperar la clave de firma
+        uses: actions/cache@v4
+        with:
+          path: ~/firma-teatro
+          key: apk-firma-teatro-v1
+
+      - name: Crear la clave de firma (solo la primera vez)
+        run: |
+          mkdir -p ~/firma-teatro
+          if [ ! -f ~/firma-teatro/teatro.jks ]; then
+            openssl rand -hex 24 | tr -d '\n' > ~/firma-teatro/pass
+            keytool -genkeypair -keystore ~/firma-teatro/teatro.jks -alias entradasteatro -keyalg RSA -keysize 2048 \
+              -validity 10000 -storepass "$(cat ~/firma-teatro/pass)" -keypass "$(cat ~/firma-teatro/pass)" \
+              -dname "CN=EntradasTeatro, O=Lucifer74, C=ES"
+          fi
+
+      - name: Compilar
+        run: |
+          export KEYSTORE_FILE="$HOME/firma-teatro/teatro.jks"
+          export KEYSTORE_PASSWORD="$(cat ~/firma-teatro/pass)"
+          gradle -p android assembleRelease --no-daemon --stacktrace
+
+      - name: Publicar el APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk EntradasTeatro.apk
+          gh release view apk >/dev/null 2>&1 || gh release create apk --target "$GITHUB_SHA" \
+            --title "App EntradasTeatro (Android)" \
+            --notes "Teatre Principal de Castelló. Descarga EntradasTeatro.apk desde el móvil e instálala. Cada cambio en la app sustituye este archivo."
+          gh release upload apk EntradasTeatro.apk --clobber

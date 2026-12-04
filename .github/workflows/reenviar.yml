@@ -1,0 +1,36 @@
+name: Reenviar aviso o resumen
+
+# - «reenviar»: vuelve a mandar a Telegram el aviso «¡YA A LA VENTA!» de la próxima función (sirve para
+#   probar EntradasTeatro en el móvil o en el PC).
+# - «estado»: resumen de la programación, las fechas de venta y las butacas libres.
+# - «prueba»: mensaje de prueba.
+on:
+  workflow_dispatch:
+    inputs:
+      tipo:
+        description: "reenviar (aviso ¡YA A LA VENTA!), estado (resumen) o prueba"
+        type: choice
+        options: [reenviar, estado, prueba]
+        default: reenviar
+
+jobs:
+  reenviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Enviar
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TIPO: ${{ github.event.inputs.tipo }}
+        run: |
+          case "$TIPO" in
+            estado) python teatro_bot.py --status ;;
+            prueba) python teatro_bot.py --test ;;
+            *) python teatro_bot.py --reenviar ;;
+          esac

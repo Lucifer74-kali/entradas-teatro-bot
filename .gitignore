@@ -1,0 +1,10 @@
+__pycache__/
+.cache.json
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+windows/EntradasTeatro/bin/
+windows/EntradasTeatro/obj/
+*.jks
+.env

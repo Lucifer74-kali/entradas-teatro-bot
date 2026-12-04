@@ -1,0 +1,37 @@
+plugins { id 'com.android.application' }
+
+// La firma viene del workflow de GitHub (clave guardada en su caché). Sin ella, firma de depuración.
+def ks = System.getenv("KEYSTORE_FILE")
+def run = (System.getenv("GITHUB_RUN_NUMBER") ?: "1") as Integer
+
+android {
+    namespace 'es.lucifer74.entradasteatro'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'es.lucifer74.entradasteatro'
+        minSdk 24
+        targetSdk 34
+        versionCode run
+        versionName "1.0.${run}"
+    }
+    signingConfigs {
+        release {
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias "entradasteatro"
+                keyPassword System.getenv("KEYSTORE_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ks ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
