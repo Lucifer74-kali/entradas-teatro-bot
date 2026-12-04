@@ -347,6 +347,11 @@ def chat_ids():
         if token:
             try:
                 r = requests.get(f"https://api.telegram.org/bot{token}/getUpdates", timeout=30).json()
+                if not r.get("ok"):
+                    log("Telegram rechaza el token del bot:", r.get("description"))
+                elif not r.get("result") and not _CHATS_AUTO:
+                    me = requests.get(f"https://api.telegram.org/bot{token}/getMe", timeout=30).json()
+                    log(f"El bot @{(me.get('result') or {}).get('username')} no tiene mensajes: abre el chat y escribe /start")
                 for u in r.get("result", []):
                     c = (u.get("message") or {}).get("chat") or {}
                     if c.get("type") == "private" and str(c.get("id")) not in _CHATS_AUTO:
