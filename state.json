@@ -1,3 +1,105 @@
 {
- "heartbeat": "2026-12-04T17:14:14.083193+00:00"
+ "cats": {
+  "canviarem-bolquers-segons-el-boe|4481083": "libre",
+  "caputxeta-o-per-a-qui-es-este-pastis|4481084": "libre",
+  "crematorio|4481081": "pocas",
+  "el-hijo-de-la-comica-6|4481080": "agotado"
+ },
+ "chat_ids": [
+  "854134820"
+ ],
+ "heartbeat": "2026-12-04T17:14:14.083193+00:00",
+ "initialized": true,
+ "notified": [
+  "ann|abonos|2026-12-22T09:30:00+01:00",
+  "ann|sueltas|2026-12-23T00:00:00+01:00",
+  "open|canviarem-bolquers-segons-el-boe|4481083",
+  "open|caputxeta-o-per-a-qui-es-este-pastis|4481084",
+  "open|crematorio|4481081",
+  "open|el-hijo-de-la-comica-6|4481080"
+ ],
+ "programa": [
+  "abono-de-invierno-27",
+  "canviarem-bolquers-segons-el-boe-4t",
+  "caputxeta-o-per-a-qui-es-este-pastis",
+  "crematorio",
+  "el-betlem-de-la-piga-2026",
+  "el-hijo-de-la-comica",
+  "el-passaport-del-teatre",
+  "trigesima-convocatoria-nacional-de-danza"
+ ],
+ "sesiones_conocidas": {
+  "canviarem-bolquers-segons-el-boe|2026-12-10": {
+   "f": {
+    "clave": "canviarem-bolquers-segons-el-boe|2026-12-10",
+    "fecha": "2026-12-10",
+    "slug": "canviarem-bolquers-segons-el-boe",
+    "titulo": "CANVIAREM BOLQUERS SEGONS EL BOE",
+    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/canviarem-bolquers-segons-el-boe/2026-12-10"
+   },
+   "s": [
+    {
+     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/canviarem-bolquers-segons-el-boe/4481083",
+     "desde": "3,00 €",
+     "hora": true,
+     "id": "4481083",
+     "inicio": "2026-12-10T19:00:00+01:00"
+    }
+   ]
+  },
+  "caputxeta-o-per-a-qui-es-este-pastis|2026-12-29": {
+   "f": {
+    "clave": "caputxeta-o-per-a-qui-es-este-pastis|2026-12-29",
+    "fecha": "2026-12-29",
+    "slug": "caputxeta-o-per-a-qui-es-este-pastis",
+    "titulo": "CAPUTXETA, O PER A QUI ÉS ESTE PASTÍS",
+    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/caputxeta-o-per-a-qui-es-este-pastis/2026-12-29"
+   },
+   "s": [
+    {
+     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/caputxeta-o-per-a-qui-es-este-pastis/4481084",
+     "desde": "4,00 €",
+     "hora": true,
+     "id": "4481084",
+     "inicio": "2026-12-29T18:00:00+01:00"
+    }
+   ]
+  },
+  "crematorio|2026-12-12": {
+   "f": {
+    "clave": "crematorio|2026-12-12",
+    "fecha": "2026-12-12",
+    "slug": "crematorio",
+    "titulo": "CREMATORIO",
+    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/crematorio/2026-12-12"
+   },
+   "s": [
+    {
+     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/crematorio/4481081",
+     "desde": "3,00 €",
+     "hora": true,
+     "id": "4481081",
+     "inicio": "2026-12-12T19:00:00+01:00"
+    }
+   ]
+  },
+  "el-hijo-de-la-comica-6|2026-12-05": {
+   "f": {
+    "clave": "el-hijo-de-la-comica-6|2026-12-05",
+    "fecha": "2026-12-05",
+    "slug": "el-hijo-de-la-comica-6",
+    "titulo": "EL HIJO DE LA CÓMICA",
+    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/el-hijo-de-la-comica-6/2026-12-05"
+   },
+   "s": [
+    {
+     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/el-hijo-de-la-comica-6/4481080",
+     "desde": "3,00 €",
+     "hora": true,
+     "id": "4481080",
+     "inicio": "2026-12-05T19:00:00+01:00"
+    }
+   ]
+  }
+ }
 }
