@@ -2,8 +2,7 @@
  "cats": {
   "canviarem-bolquers-segons-el-boe|4481083": "libre",
   "caputxeta-o-per-a-qui-es-este-pastis|4481084": "libre",
-  "crematorio|4481081": "pocas",
-  "el-hijo-de-la-comica-6|4481080": "agotado"
+  "crematorio|4481081": "pocas"
  },
  "chat_ids": [
   "854134820"
@@ -82,38 +81,18 @@
      "inicio": "2026-12-12T19:00:00+01:00"
     }
    ]
-  },
-  "el-hijo-de-la-comica-6|2026-12-05": {
-   "f": {
-    "clave": "el-hijo-de-la-comica-6|2026-12-05",
-    "fecha": "2026-12-05",
-    "slug": "el-hijo-de-la-comica-6",
-    "titulo": "EL HIJO DE LA CÓMICA",
-    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/el-hijo-de-la-comica-6/2026-12-05"
-   },
-   "s": [
-    {
-     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/el-hijo-de-la-comica-6/4481080",
-     "desde": "3,00 €",
-     "hora": true,
-     "id": "4481080",
-     "inicio": "2026-12-05T19:00:00+01:00"
-    }
-   ]
   }
  },
  "ya_antes": {
   "abonos|2026-12-22T09:30:00+01:00": [
    "canviarem-bolquers-segons-el-boe",
    "caputxeta-o-per-a-qui-es-este-pastis",
-   "crematorio",
-   "el-hijo-de-la-comica-6"
+   "crematorio"
   ],
   "sueltas|2026-12-23T00:00:00+01:00": [
    "canviarem-bolquers-segons-el-boe",
    "caputxeta-o-per-a-qui-es-este-pastis",
-   "crematorio",
-   "el-hijo-de-la-comica-6"
+   "crematorio"
   ]
  }
 }
