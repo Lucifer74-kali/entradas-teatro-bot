@@ -51,8 +51,17 @@ jobs:
             sleep 60
           done
 
+  # Va en un trabajo aparte (con su propia máquina) para que se relance también cuando GitHub pierde
+  # la conexión con la máquina del vigilante. Si la cancelas a mano, no se vuelve a lanzar.
+  relanzar:
+    needs: vigilar
+    if: ${{ always() && needs.vigilar.result != 'cancelled' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
       - name: Volver a lanzarse
-        if: ${{ !cancelled() }}   # si la cancelas a mano, no se vuelve a lanzar
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/vigilar.yml/dispatches" -f ref=main
+        run: |
+          [ "${{ needs.vigilar.result }}" = "success" ] || sleep 30
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/vigilar.yml/dispatches" -f ref=main
