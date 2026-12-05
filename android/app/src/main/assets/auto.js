@@ -14,6 +14,29 @@
   var rech = document.querySelector('button[data-value="rechazar-todas"]');
   if (visible(rech)) { try { rech.click(); } catch (e) { } }
 
+  // 0) Aviso previo («¡YA A LA VENTA!» 1 hora antes): búsqueda de funciones del Teatre Principal con
+  //    #ya=función1.función2… (las que ya estaban a la venta). Se espera recargando y, en cuanto aparece una
+  //    función que no está en la lista, se entra en ella (la de fecha más próxima) y se sigue hasta el plano.
+  var ya = (location.hash.match(/[#&]ya=([^&]*)/) || [])[1];
+  if (ya !== undefined && /\/busqueda/.test(location.pathname)) {
+    var conocidas = ya ? decodeURIComponent(ya).split(".") : [];
+    var bloques = document.querySelectorAll("div[data-fecha]"), nuevas = [];
+    for (var j = 0; j < bloques.length; j++) {
+      if (!/PRINCIPAL\s+DE\s+CASTELL/i.test(txt(bloques[j]))) continue;
+      var ens = bloques[j].querySelectorAll('a[href*="/entradas/"]');
+      for (var k = 0; k < ens.length; k++) {
+        var mm = ens[k].href.match(/\/entradas\/(?:numeradas\/)?([^\/?#]+)\/(\d{4}-\d{2}-\d{2})/);
+        if (mm && conocidas.indexOf(mm[1]) < 0) { nuevas.push({ f: mm[2], href: ens[k].href }); break; }
+      }
+    }
+    if (nuevas.length) {
+      nuevas.sort(function (a, b) { return a.f < b.f ? -1 : a.f > b.f ? 1 : 0; });
+      if (!window.__teatroNueva) { window.__teatroNueva = true; location.href = nuevas[0].href; }
+      return "siguiente";
+    }
+    return "sinventa";  // aún no ha salido: la app recarga
+  }
+
   // 1) Plano de butacas de la sesión
   var butacas = document.querySelectorAll(".butaca");
   if (butacas.length) {

@@ -141,7 +141,8 @@ class Config
 
     /// <summary>Funciones del Teatre Principal de Castelló a la venta en la taquilla online del IVC.</summary>
     public const string Home = "https://taquilla.ivc.gva.es/es/busqueda?palabra=Teatro+Principal+de+Castellon";
-    static readonly Regex UrlRe = new(@"https://taquilla\.ivc\.gva\.es/[a-z]{2}/entradas/[^\s<>""']+", RegexOptions.IgnoreCase);
+    // Plano de butacas o fecha de la función, o la búsqueda con #ya=… del aviso previo (1 hora antes).
+    static readonly Regex UrlRe = new(@"https://taquilla\.ivc\.gva\.es/[a-z]{2}/(?:entradas/|busqueda\?)[^\s<>""']+", RegexOptions.IgnoreCase);
     static string Fichero => Path.Combine(Instalador.Carpeta, "config.json");
 
     public static string BuscarUrl(string s)
@@ -154,6 +155,7 @@ class Config
     /// <summary>Nombre de la función sacado del enlace (…/entradas/numeradas/crematorio/4481081 -> Crematorio).</summary>
     public static string Funcion(string url)
     {
+        if ((url ?? "").Contains("/busqueda")) return "Función nueva (en espera)";
         string s = Regex.Replace(Regex.Replace(url ?? "", @"\?.*$", ""), @"^.*/entradas/(numeradas/)?", "");
         s = Regex.Replace(Regex.Replace(s, "/.*$", ""), @"-\d+$", "");
         var partes = s.Split('-', StringSplitOptions.RemoveEmptyEntries).Select(p => char.ToUpper(p[0]) + p[1..]).ToArray();

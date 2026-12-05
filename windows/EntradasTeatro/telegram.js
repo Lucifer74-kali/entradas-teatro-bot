@@ -7,7 +7,7 @@
   const BOT = window.__teatroBot || "";                 // @usuario del bot (opcional, se pone en la app)
   const TITULO = /Teatro|Teatre/i;                      // nombre del chat del bot, p. ej. «EntradasTeatro Lucifer»
   const AVISO = /YA A LA VENTA|VUELVE A HABER ENTRADAS|[UÚ]LTIMAS ENTRADAS/i;
-  const ENLACE = /https:\/\/taquilla\.ivc\.gva\.es\/[a-z]{2}\/entradas\/[^\s<>"']+/i;
+  const ENLACE = /https:\/\/taquilla\.ivc\.gva\.es\/[a-z]{2}\/(?:entradas\/|busqueda\?)[^\s<>"']+/i;
   const VALIDO_MS = 3 * 3600 * 1000;
   let ultimoMid = null, ultimoEstado = "", fueraDesde = 0;
 

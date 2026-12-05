@@ -87,6 +87,7 @@ public class AvisoListener extends NotificationListenerService {
 
     /** Nombre de la función sacado del enlace (…/entradas/numeradas/crematorio/4481081 -> Crematorio). */
     static String funcion(String url) {
+        if (url.contains("/busqueda")) return "Función nueva (en espera)";
         String s = url.replaceAll("\\?.*$", "").replaceAll("^.*/entradas/(numeradas/)?", "");
         s = s.replaceAll("/.*$", "").replaceAll("-\\d+$", "");
         StringBuilder sb = new StringBuilder();

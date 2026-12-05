@@ -11,8 +11,9 @@ final class Prefs {
     /** Funciones del Teatre Principal de Castelló a la venta en la taquilla online del IVC. */
     static final String HOME = "https://taquilla.ivc.gva.es/es/busqueda?palabra=Teatro+Principal+de+Castellon";
 
-    /** Enlace «Comprar» de los avisos del bot: plano de butacas (…/entradas/numeradas/función/sesión) o fecha. */
-    static final Pattern URL = Pattern.compile("https://taquilla\\.ivc\\.gva\\.es/[a-z]{2}/entradas/[^\\s<>\"']+");
+    /** Enlace «Comprar» de los avisos del bot: plano de butacas (…/entradas/numeradas/función/sesión), fecha, o
+     *  la búsqueda con #ya=… del aviso previo (la app espera a que salga la función nueva y entra sola). */
+    static final Pattern URL = Pattern.compile("https://taquilla\\.ivc\\.gva\\.es/[a-z]{2}/(?:entradas/|busqueda\\?)[^\\s<>\"']+");
 
     static String buscarUrl(String s) {
         if (s == null) return null;

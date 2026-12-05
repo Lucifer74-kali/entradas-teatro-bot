@@ -79,6 +79,10 @@ POCAS = int(os.environ.get("POCAS_ENTRADAS", "20"))
 CADA_BUTACAS_MIN = 5     # cada cuántos minutos se cuentan las butacas libres de cada función
 CADA_FICHAS_MIN = 15     # cada cuántos minutos se leen las fichas de la programación (fechas de venta)
 ESPERA_MAX_MIN = 2       # si un recordatorio toca dentro de 2 min, la pasada espera al minuto exacto
+# Si la ficha no dice a qué hora abre la venta («horario habitual»), el aviso «¡YA A LA VENTA!» previo sale a
+# las HORA_SIN_HORA del día de la venta (y no se manda si ya son las FIN_SIN_HORA o si la venta ya ha abierto).
+HORA_SIN_HORA = 8
+FIN_SIN_HORA = 14
 
 
 # --------------------------------------------------------------------------- utilidades
@@ -413,6 +417,40 @@ def linea_venta(v):
     return f"• Venta de {v['label']}: desde el {cuando}"
 
 
+def enlace_espera(slugs):
+    """Enlace de la taquilla para el aviso previo: la búsqueda de funciones del Teatre Principal y, tras #ya=,
+    las funciones que ya estaban a la venta. EntradasTeatro recarga esa página y entra sola en la primera
+    función que NO esté en la lista (la que acaba de salir a la venta) hasta su plano de butacas."""
+    return f"{BUSQUEDA_URL}#ya={'.'.join(sorted(slugs))}"
+
+
+def ventana_previa(v):
+    """(cuándo sale el aviso previo, hasta cuándo tiene sentido mandarlo, hasta cuándo se anotan las funciones
+    que ya están a la venta)."""
+    if v["hora"]:
+        aviso_at = v["inicio"] - timedelta(minutes=REMINDER_MINUTES)
+        return aviso_at, v["inicio"], aviso_at
+    dia = v["inicio"].astimezone(TZ)
+    vispera = (dia - timedelta(days=1)).replace(hour=20, minute=0, second=0, microsecond=0)
+    return (dia.replace(hour=HORA_SIN_HORA, minute=0, second=0, microsecond=0),
+            dia.replace(hour=FIN_SIN_HORA, minute=0, second=0, microsecond=0), vispera)
+
+
+def aviso_previo(v, slugs, now):
+    """Aviso «¡YA A LA VENTA!» antes de que abra: la app lo recoge y espera recargando a que salga la función."""
+    if v["hora"]:
+        mins = max(1, round((v["inicio"] - now).total_seconds() / 60))
+        abre, cuando = f"⏰ Abre en {mins} min", fmt_dt(v["inicio"])
+    else:
+        abre, cuando = "⏰ Abre hoy (hora no indicada: horario habitual)", fmt_dia(v["inicio"])
+    url = enlace_espera(slugs)
+    return (f"🟢 <b>¡YA A LA VENTA! · {esc(v['label'])}</b>\n{abre}\n\n"
+            f"🎭 <b>{esc(v['de'])}</b>\n🏛️ {TEATRO}\n📅 {cuando}\n\n"
+            f"Pulsa «ENTRAR A COMPRAR» en EntradasTeatro: espera recargando y, en cuanto la función salga a la "
+            f"venta, entra sola hasta el plano de butacas. Las butacas y el pago los eliges tú.\n\n"
+            f"🎟️ Comprar: <a href=\"{html.escape(url)}\">{esc(url)}</a>")
+
+
 # --------------------------------------------------------------------------- estado
 
 def load_json(path):
@@ -505,25 +543,37 @@ def check(dry_run=False, now=None):
         messages.append(f"📢 <b>Fecha de venta publicada</b>\n\n<b>{esc(vs[0]['de'])}</b>\n🏛️ {TEATRO}\n\n"
                         f"{lineas}\n\nTambién en la web de la taquilla: te mando el enlace «Comprar» "
                         f"de cada función en cuanto se pueda comprar.\n🔗 {url}")
+    hoy_tz = now.astimezone(TZ).date().isoformat()
+    a_la_venta = {f["slug"] for f in en_venta.values() if f["fecha"] >= hoy_tz}
+    ya_antes = {k: s for k, s in state.get("ya_antes", {}).items()
+                if (parse_iso(k.split("|", 1)[1]) or now) > now - timedelta(days=2)}
     for v in ventas:
         base = f"{v['tipo']}|{v['inicio'].isoformat()}"
+        aviso_at, limite, corte = ventana_previa(v)
+        # Funciones que ya estaban a la venta antes de que abra esta (se anotan hasta el momento del aviso o,
+        # sin hora, hasta la víspera a las 20:00): las nuevas que aparezcan después son las de esta venta.
+        if now < corte or base not in ya_antes:
+            ya_antes[base] = sorted(a_la_venta)
+        cuando_previo = f"a las {aviso_at.astimezone(TZ):%H:%M} h"
+        if v["hora"]:
+            cuando_previo += " (1 hora antes)" if REMINDER_MINUTES == 60 else f" ({REMINDER_MINUTES} min antes)"
         # Víspera a las 20:00
         vispera = (v["inicio"].astimezone(TZ) - timedelta(days=1)).replace(hour=20, minute=0, second=0, microsecond=0)
         if "vis|" + base not in notified and vispera <= now < v["inicio"]:
             notified.add("vis|" + base)
             messages.append(f"⏰ <b>Mañana abre la venta de {esc(v['label'])}</b>\n\n<b>{esc(v['de'])}</b>\n🏛️ {TEATRO}\n\n"
-                            f"{linea_venta(v)}\n\nTen EntradasTeatro abierta: el aviso «¡YA A LA VENTA!» llega con el "
-                            f"enlace de cada función en cuanto aparezca en la taquilla online.")
-        # REMINDER_MINUTES antes (solo si se sabe la hora)
-        if v["hora"] and REMINDER_MINUTES > 0 and "rem|" + base not in notified and now < v["inicio"]:
-            aviso_at = v["inicio"] - timedelta(minutes=REMINDER_MINUTES)
-            msg = (f"⏰ <b>La venta de {esc(v['label'])} abre en {REMINDER_MINUTES} min</b>\n\n<b>{esc(v['de'])}</b>\n"
-                   f"🏛️ {TEATRO}\n\n{linea_venta(v)}\n\n🔗 {BUSQUEDA_URL}")
-            if aviso_at <= now:
-                notified.add("rem|" + base)
-                messages.append(msg)
+                            f"{linea_venta(v)}\n\nTen EntradasTeatro abierta: mañana {cuando_previo} te llega el aviso "
+                            f"«¡YA A LA VENTA!» con el enlace para que la app espere y entre sola en cuanto salga la función.")
+        # Aviso «¡YA A LA VENTA!» previo: REMINDER_MINUTES antes o, sin hora, a las HORA_SIN_HORA del día
+        k_rem = "rem|" + base
+        if REMINDER_MINUTES > 0 and k_rem not in notified and now < limite:
+            if a_la_venta - set(ya_antes[base]):
+                notified.add(k_rem)   # ya ha abierto: el aviso con el plano de butacas ya ha salido
+            elif aviso_at <= now:
+                notified.add(k_rem)
+                messages.append(aviso_previo(v, ya_antes[base], now))
             elif aviso_at <= now + timedelta(minutes=ESPERA_MAX_MIN):
-                pendientes.append((aviso_at, "rem|" + base, msg))
+                pendientes.append((aviso_at, k_rem, v, list(ya_antes[base])))
 
     # 3) Funciones a la venta: aviso con el enlace de compra y cambios de disponibilidad
     hoy = now.astimezone(TZ).date().isoformat()
@@ -580,10 +630,11 @@ def check(dry_run=False, now=None):
         sent_ok &= send(msg, dry_run=dry_run)
         time.sleep(1)
 
-    for aviso_at, clave, msg in sorted(pendientes, key=lambda x: x[0]):
+    for aviso_at, clave, v, slugs in sorted(pendientes, key=lambda x: x[0]):
         falta = (aviso_at - datetime.now(timezone.utc)).total_seconds()
         if falta > 0 and not dry_run:
             time.sleep(falta)
+        msg = aviso_previo(v, slugs, datetime.now(timezone.utc) if not dry_run else aviso_at)
         if send(msg, dry_run=dry_run):
             notified.add(clave)
             messages.append(msg)
@@ -595,6 +646,7 @@ def check(dry_run=False, now=None):
             "cats": cats,
             "programa": sorted(vistas)[-500:],
             "sesiones_conocidas": conocidas,
+            "ya_antes": ya_antes,
         })
     if _CHATS_AUTO:
         state["chat_ids"] = _CHATS_AUTO   # chat_id encontrado solo (sin TELEGRAM_CHAT_ID)
