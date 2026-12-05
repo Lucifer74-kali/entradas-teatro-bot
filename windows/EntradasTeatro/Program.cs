@@ -31,7 +31,7 @@ static class Program
         using var unica = new Mutex(true, "EntradasTeatro-Lucifer74", out bool primera);
         if (!primera)
         {
-            MessageBox.Show("EntradasTeatro ya está abierta. La tienes junto al reloj (icono granate).", "EntradasTeatro");
+            MessageBox.Show("EntradasTeatro ya está abierta. La tienes junto al reloj (icono del teatro).", "EntradasTeatro");
             return;
         }
         bool oculta = args.Contains("--oculta");
