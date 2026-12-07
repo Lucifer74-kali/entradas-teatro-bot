@@ -77,7 +77,7 @@ CACHE_FILE = Path(os.environ.get("CACHE_FILE", SCRIPT_DIR / ".cache.json"))
 REMINDER_MINUTES = int(os.environ.get("REMINDER_MINUTES", "60"))
 POCAS = int(os.environ.get("POCAS_ENTRADAS", "20"))
 CADA_BUTACAS_MIN = 5     # cada cuántos minutos se cuentan las butacas libres de cada función
-CADA_FICHAS_MIN = 15     # cada cuántos minutos se leen las fichas de la programación (fechas de venta)
+CADA_FICHAS_MIN = 0      # las fichas de la programación (fechas de venta) se leen en cada pasada (cada minuto)
 ESPERA_MAX_MIN = 2       # si un recordatorio toca dentro de 2 min, la pasada espera al minuto exacto
 # Si la ficha no dice a qué hora abre la venta («horario habitual»), el aviso «¡YA A LA VENTA!» previo sale a
 # las HORA_SIN_HORA del día de la venta (y no se manda si ya son las FIN_SIN_HORA o si la venta ya ha abierto).
