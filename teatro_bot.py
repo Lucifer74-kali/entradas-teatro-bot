@@ -29,7 +29,9 @@ Uso:
 
 Variables de entorno:
   TELEGRAM_BOT_TOKEN   token que te da @BotFather
-  TELEGRAM_CHAT_ID     tu chat_id (opcional: si no está, usa el de quien pulse «Iniciar» en el bot)
+  TELEGRAM_OWNER_ID    chat_id del propietario: el bot es privado y SOLO le escribe a él
+                       (por defecto 854134820; ya no se añade a quien pulse «Iniciar»)
+  TELEGRAM_CHAT_ID     (antiguo) se ignora salvo que coincida con el propietario
   REMINDER_MINUTES     minutos de antelación del recordatorio cuando se sabe la hora (por defecto 60)
   POCAS_ENTRADAS       aviso de «últimas entradas» por debajo de este número de butacas (por defecto 20)
   STATE_FILE           fichero de estado (por defecto state.json junto al script)
@@ -336,34 +338,17 @@ def categoria(libres):
 
 # --------------------------------------------------------------------------- telegram
 
-_CHATS_AUTO = None
+# Bot PRIVADO: los avisos solo van al chat del propietario. Aunque otra persona encuentre el bot y
+# pulse «Iniciar», nunca recibe nada (el bot no contesta a nadie). Se puede cambiar con TELEGRAM_OWNER_ID.
+PROPIETARIO = os.environ.get("TELEGRAM_OWNER_ID", "").strip() or "854134820"
 
 
 def chat_ids():
-    """chat_id de TELEGRAM_CHAT_ID; si no se ha puesto, el de quien haya pulsado «Iniciar» en el bot."""
-    global _CHATS_AUTO
-    ids = [c.strip() for c in os.environ.get("TELEGRAM_CHAT_ID", "").split(",") if c.strip()]
-    if ids:
-        return ids
-    if _CHATS_AUTO is None:
-        _CHATS_AUTO = [str(c) for c in load_json(STATE_FILE).get("chat_ids", [])]
-        token = os.environ.get("TELEGRAM_BOT_TOKEN")
-        if token:
-            try:
-                r = requests.get(f"https://api.telegram.org/bot{token}/getUpdates", timeout=30).json()
-                if not r.get("ok"):
-                    log("Telegram rechaza el token del bot:", r.get("description"))
-                elif not r.get("result") and not _CHATS_AUTO:
-                    me = requests.get(f"https://api.telegram.org/bot{token}/getMe", timeout=30).json()
-                    log(f"El bot @{(me.get('result') or {}).get('username')} no tiene mensajes: abre el chat y escribe /start")
-                for u in r.get("result", []):
-                    c = (u.get("message") or {}).get("chat") or {}
-                    if c.get("type") == "private" and str(c.get("id")) not in _CHATS_AUTO:
-                        _CHATS_AUTO.append(str(c["id"]))
-                        log(f"chat_id encontrado: {c['id']} ({c.get('first_name') or c.get('username')})")
-            except (requests.RequestException, ValueError) as e:
-                log("No se pudo leer getUpdates:", e)
-    return _CHATS_AUTO
+    otros = [c.strip() for c in os.environ.get("TELEGRAM_CHAT_ID", "").split(",")
+             if c.strip() and c.strip() != PROPIETARIO]
+    if otros:
+        log(f"Bot privado: se ignoran {len(otros)} chat_id que no son del propietario")
+    return [PROPIETARIO]
 
 
 def send(text, dry_run=False):
@@ -648,8 +633,7 @@ def check(dry_run=False, now=None):
             "sesiones_conocidas": conocidas,
             "ya_antes": ya_antes,
         })
-    if _CHATS_AUTO:
-        state["chat_ids"] = _CHATS_AUTO   # chat_id encontrado solo (sin TELEGRAM_CHAT_ID)
+    state.pop("chat_ids", None)   # ya no se guardan destinatarios: el bot solo escribe al propietario
     hb = parse_iso(state.get("heartbeat"))
     if not hb or now - hb > timedelta(days=7):
         state["heartbeat"] = now.isoformat()   # actividad semanal para que GitHub no pare la tarea
