@@ -204,8 +204,15 @@ def ventas_en_ficha(titulo, txt, ref):
     """
     ventas = []
     mes = r"([a-zçéèíóú]+)"
-    for tipo, etiqueta in (("sueltas", r"ENTRADAS\s+SUELTAS|ENTRADES\s+SOLTES|VENTA\s+DE\s+ENTRADAS|VENDA\s+D.ENTRADES"),
-                           ("abonos", r"NUEVOS\s+ABONOS|NOUS\s+ABONA(?:TS|MENTS)")):
+    etiquetas = (
+        ("sueltas", "entradas sueltas",
+         r"ENTRADAS\s+SUELTAS|ENTRADES\s+SOLTES|VENTA\s+DE\s+ENTRADAS|VENDA\s+D.ENTRADES|ENTRADAS\s+A\s+LA\s+VENTA|"
+         r"ENTRADES\s+A\s+LA\s+VENDA|(?:PUESTA|SALIDA)\s+A\s+LA\s+VENTA|POSADA\s+A\s+LA\s+VENDA|"
+         r"A\s+LA\s+VENTA\s+(?:A\s+PARTIR|DESDE|EL\s+\d)|A\s+LA\s+VENDA\s+(?:A\s+PARTIR|DES|EL\s+\d)"),
+        ("abonos", "abonos nuevos", r"NUEVOS\s+ABONOS|NOUS\s+ABONA(?:TS|MENTS)"),
+        ("renovacion", "renovación de abonos", r"RENOVACI[ÓO]N\s+DE\s+ABONOS|RENOVACI[ÓO]\s+D.ABONA(?:TS|MENTS)"),
+    )
+    for tipo, nombre, etiqueta in etiquetas:
         m = re.search(etiqueta, txt, re.I)
         if not m:
             continue
@@ -226,7 +233,7 @@ def ventas_en_ficha(titulo, txt, ref):
         inicio = dia.replace(hour=int(h.group(1)), minute=int(h.group(2))) if h else dia
         ventas.append({
             "tipo": tipo,
-            "label": "entradas sueltas" if tipo == "sueltas" else "abonos nuevos",
+            "label": nombre,
             "de": titulo,
             "inicio": inicio,
             "hora": hora_ok,
@@ -526,10 +533,17 @@ def check(dry_run=False, now=None):
             if v["inicio"] > now - timedelta(hours=12):
                 nuevas.setdefault(v["url"], []).append(v)
     for url, vs in nuevas.items():
-        lineas = "\n".join(linea_venta(v) for v in sorted(vs, key=lambda x: x["inicio"]))
+        vs = sorted(vs, key=lambda x: x["inicio"])
+        lineas = "\n".join(linea_venta(v) for v in vs)
+        avisos = []
+        for v in vs:
+            aviso_at = ventana_previa(v)[0].astimezone(TZ)
+            antes = "1 hora antes" if v["hora"] else "la víspera, 1 hora antes de las 00:00"
+            avisos.append(f"• {esc(v['label']).capitalize()}: {fmt_dt(aviso_at)} ({antes})")
         messages.append(f"📢 <b>Fecha de venta publicada</b>\n\n<b>{esc(vs[0]['de'])}</b>\n🏛️ {TEATRO}\n\n"
-                        f"{lineas}\n\nTambién en la web de la taquilla: te mando el enlace «Comprar» "
-                        f"de cada función en cuanto se pueda comprar.\n🔗 {url}")
+                        f"{lineas}\n\n⏰ <b>Aviso «¡YA A LA VENTA!» con el enlace de compra:</b>\n"
+                        + "\n".join(avisos) +
+                        f"\n\nY en cuanto se pueda comprar cada función, te mando su enlace «Comprar» directo.\n🔗 {url}")
     hoy_tz = now.astimezone(TZ).date().isoformat()
     a_la_venta = {f["slug"] for f in en_venta.values() if f["fecha"] >= hoy_tz}
     ya_antes = {k: s for k, s in state.get("ya_antes", {}).items()
