@@ -8,6 +8,7 @@
  "initialized": true,
  "notified": [
   "ann|abonos|2026-12-22T09:30:00+01:00",
+  "ann|renovacion|2026-12-15T09:30:00+01:00",
   "ann|sueltas|2026-12-23T00:00:00+01:00",
   "open|canviarem-bolquers-segons-el-boe|4481083",
   "open|caputxeta-o-per-a-qui-es-este-pastis|4481084",
@@ -82,6 +83,11 @@
  },
  "ya_antes": {
   "abonos|2026-12-22T09:30:00+01:00": [
+   "canviarem-bolquers-segons-el-boe",
+   "caputxeta-o-per-a-qui-es-este-pastis",
+   "crematorio"
+  ],
+  "renovacion|2026-12-15T09:30:00+01:00": [
    "canviarem-bolquers-segons-el-boe",
    "caputxeta-o-per-a-qui-es-este-pastis",
    "crematorio"
