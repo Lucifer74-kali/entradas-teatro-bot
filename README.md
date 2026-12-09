@@ -9,7 +9,8 @@ Funciona igual que el bot de entradas del Real Madrid (repositorio `rm-entradas-
 |---|---|
 | 🎭 Nueva función en la programación | El IVC añade una función que aún no está a la venta |
 | 📢 Fecha de venta publicada | El IVC publica cuándo abre la venta de entradas sueltas o de abonos nuevos |
-| ⏰ Mañana abre la venta | La víspera a las 20:00 (y 60 min antes si el IVC da la hora) |
+| ⏰ Mañana abre la venta | La víspera a las 20:00 |
+| 🟢 ¡YA A LA VENTA! (previo) | **1 hora antes de que abra la venta de cada espectáculo** (uno por espectáculo, aunque varios abran a la misma hora y aunque la ficha ya tenga botón «Comprar»). Si el IVC no da la hora, la víspera a las 23:00. Lleva el enlace para que la app espere y entre sola |
 | 🟢 ¡YA A LA VENTA! | La función aparece en la taquilla online, con el enlace **Comprar** directo al plano de butacas y las butacas libres |
 | ⚠️ Últimas entradas | Quedan 20 butacas o menos |
 | 🔴 Agotado | No queda ninguna butaca |
