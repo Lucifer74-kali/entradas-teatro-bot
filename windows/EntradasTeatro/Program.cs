@@ -1,6 +1,6 @@
 // EntradasTeatro para Windows (Teatre Principal de Castelló · taquilla online del IVC).
 // Recoge sola el enlace «Comprar» del aviso «¡YA A LA VENTA!» del bot de Telegram del teatro (vigila el chat
-// del bot en una ventana de Telegram Web dentro de la app) y te avisa junto al reloj con el botón
+// del bot en una ventana de Telegram Web dentro de la app) y ENTRA SOLA a comprar, sin pulsar
 // «ENTRAR A COMPRAR». Igual que la app Android: entra en la función y se para en el plano de butacas
 // (si aún no se puede comprar o está agotado, recarga sola cada 4 s). Las butacas y el pago los haces tú.
 //
@@ -289,7 +289,7 @@ class MainForm : Form
 
         Texto("EntradasTeatro", new Font("Segoe UI", 18f, FontStyle.Bold), Estilo.Granate);
         Texto("Teatre Principal de Castelló · taquilla online del IVC. Recoge sola el enlace del aviso «¡YA A LA VENTA!» de " +
-              "Telegram. Tú solo pulsas «ENTRAR A COMPRAR»: entra en la función y se para en el plano de butacas (si aún no se " +
+              "Telegram y entra sola a comprar, sin pulsar nada: entra en la función y se para en el plano de butacas (si aún no se " +
               "puede comprar o está agotado, recarga sola cada 4 s). Las butacas y el pago los haces tú.");
 
         Texto("Avisos de Telegram", Estilo.Negrita);
@@ -343,7 +343,7 @@ class MainForm : Form
         menu.Items.Add("Salir", null, (s, e) => { saliendo = true; Close(); });
         bandeja.ContextMenuStrip = menu;
         bandeja.DoubleClick += (s, e) => Mostrar();
-        bandeja.BalloonTipClicked += (s, e) => Entrar();
+        bandeja.BalloonTipClicked += (s, e) => Mostrar();  // ya ha entrado sola: no abre otra ventana
 
         FormClosing += (s, e) =>
         {
@@ -402,12 +402,13 @@ class MainForm : Form
         string que = QueFuncion();
         avisoInfo.Text = "📩 Enlace del aviso: " + que;
         Mostrar();
-        bandeja.ShowBalloonTip(15000, "🎟️ Enlace copiado en EntradasTeatro", que + "\nPulsa aquí o en «ENTRAR A COMPRAR».", ToolTipIcon.Info);
+        bandeja.ShowBalloonTip(15000, "🤖 EntradasTeatro entra sola a comprar", que, ToolTipIcon.Info);
         Task.Run(() =>
         {
             try { for (int i = 0; i < 3; i++) { Console.Beep(1000, 200); Thread.Sleep(100); } }
             catch { System.Media.SystemSounds.Exclamation.Play(); }
         });
+        Abrir(a.enlace, true);  // como si pulsaras «ENTRAR A COMPRAR»
     }
 
     void Entrar()

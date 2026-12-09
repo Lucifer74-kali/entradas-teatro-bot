@@ -18,8 +18,9 @@ import java.util.regex.Pattern;
 
 /**
  * Lee las notificaciones de Telegram en el móvil. Cuando llega el aviso «¡YA A LA VENTA!», «¡VUELVE A HABER
- * ENTRADAS!» o «ÚLTIMAS ENTRADAS» del bot del teatro, copia el enlace «Comprar» en la app y muestra una
- * notificación con el botón «ENTRAR A COMPRAR». No guarda ningún otro mensaje.
+ * ENTRADAS!» o «ÚLTIMAS ENTRADAS» del bot del teatro, copia el enlace «Comprar» en la app y ENTRA SOLA a
+ * comprar (como si pulsaras «ENTRAR A COMPRAR») hasta el plano de butacas. Si Android no la deja abrirse sola,
+ * la notificación se abre a pantalla completa y lleva el botón de reserva. No guarda ningún otro mensaje.
  */
 public class AvisoListener extends NotificationListenerService {
     static final String CANAL = "avisos";
@@ -61,7 +62,19 @@ public class AvisoListener extends NotificationListenerService {
                 .putBoolean("aviso_usado", false)
                 .putString("ultimo", url)
                 .apply();
-        notificar(this, url, nombre, cuando);
+        entrarSola(this, url, nombre, cuando);
+    }
+
+    /** Abre la función y arranca el automático sin pulsar nada; si no se puede, notificación con el botón. */
+    static void entrarSola(Context c, String url, String nombre, String cuando) {
+        boolean abierta = Lanzador.abrir(c, intentEntrar(c, url), "🎭 EntradasTeatro: entrando a comprar…");
+        notificar(c, url, nombre, cuando, abierta);
+    }
+
+    static Intent intentEntrar(Context c, String url) {
+        return new Intent(c, BrowserActivity.class)
+                .putExtra("url", url).putExtra("auto", true).putExtra("desdeAviso", true)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
     }
 
     /** Junta todo el texto de la notificación (Telegram usa el estilo de mensajes). */
@@ -107,26 +120,30 @@ public class AvisoListener extends NotificationListenerService {
         c.getSystemService(NotificationManager.class).createNotificationChannel(ch);
     }
 
-    /** Notificación con el botón «ENTRAR A COMPRAR» (abre el plano de butacas de la función). */
-    static void notificar(Context c, String url, String nombre, String cuando) {
+    /**
+     * Notificación del aviso. Si la app ya se ha abierto sola, solo informa. Si no, se abre a pantalla completa
+     * (con la pantalla apagada o bloqueada entra sola) y lleva el botón «ENTRAR A COMPRAR» de reserva.
+     */
+    static void notificar(Context c, String url, String nombre, String cuando, boolean abierta) {
         crearCanal(c);
         int fl = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0);
 
-        Intent entrar = new Intent(c, BrowserActivity.class)
-                .putExtra("url", url).putExtra("auto", true)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Intent entrar = intentEntrar(c, url);
         PendingIntent piEntrar = PendingIntent.getActivity(c, 1, entrar, fl);
         PendingIntent piApp = PendingIntent.getActivity(c, 2,
                 new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP), fl);
 
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, CANAL) : new Notification.Builder(c);
         b.setSmallIcon(R.drawable.ic_launcher)
-                .setContentTitle("🎟️ Enlace copiado en EntradasTeatro")
+                .setContentTitle(abierta ? "🤖 EntradasTeatro ha entrado sola a comprar" : "🎟️ Enlace copiado en EntradasTeatro")
                 .setContentText(nombre + (cuando.isEmpty() ? "" : " · " + cuando))
-                .setContentIntent(piApp)
+                .setContentIntent(abierta ? piEntrar : piApp)
                 .setAutoCancel(true)
-                .setCategory(Notification.CATEGORY_EVENT)
-                .addAction(new Notification.Action.Builder(null, "ENTRAR A COMPRAR", piEntrar).build());
+                .setCategory(abierta ? Notification.CATEGORY_EVENT : Notification.CATEGORY_ALARM);
+        if (!abierta) {
+            b.addAction(new Notification.Action.Builder(null, "ENTRAR A COMPRAR", piEntrar).build());
+            b.setFullScreenIntent(piEntrar, true);  // con la pantalla apagada o bloqueada se abre sola
+        }
         if (Build.VERSION.SDK_INT < 26) b.setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_ALL);
         try {
             c.getSystemService(NotificationManager.class).notify(ID_NOTIF, b.build());

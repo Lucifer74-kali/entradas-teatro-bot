@@ -23,7 +23,7 @@ public class MainActivity extends Activity {
     static final String GRANATE = "#7A1027";
 
     private EditText enlace;
-    private TextView estadoAvisos, avisoInfo, estadoBateria;
+    private TextView estadoAvisos, avisoInfo, estadoBateria, estadoSola;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -40,7 +40,7 @@ public class MainActivity extends Activity {
         t.setTextColor(Color.parseColor(GRANATE));
         col.addView(t);
         col.addView(texto("Teatre Principal de Castelló · taquilla online del IVC.\n"
-                + "Recoge sola el enlace del aviso «¡YA A LA VENTA!» de Telegram. Tú solo pulsas «ENTRAR A COMPRAR»: "
+                + "Recoge sola el enlace del aviso «¡YA A LA VENTA!» de Telegram. Entra sola a comprar, sin pulsar nada: "
                 + "entra en la función y se para en el plano de butacas (si aún no se puede comprar o está agotado, "
                 + "recarga sola cada 4 s). Las butacas y el pago los haces tú."));
 
@@ -58,6 +58,15 @@ public class MainActivity extends Activity {
         bateria.setOnClickListener(v -> pedirSinAhorro());
         col.addView(bateria);
 
+        col.addView(titulo("Entrar sola al llegar el aviso"));
+        col.addView(texto("Para que EntradasTeatro se abra sola y entre a comprar en cuanto llega el aviso, Android pide "
+                + "el permiso «Mostrar sobre otras apps». Busca EntradasTeatro en la lista y actívalo."));
+        estadoSola = texto("");
+        col.addView(estadoSola);
+        Button sola = boton("Permitir que se abra sola", "#555555");
+        sola.setOnClickListener(v -> pedirAbrirseSola());
+        col.addView(sola);
+
         col.addView(titulo("1 · Tu cuenta de la taquilla (opcional)"));
         col.addView(texto("Si tienes cuenta en la taquilla del IVC, inicia sesión aquí una vez: queda guardada en la "
                 + "app y pagas más rápido. También puedes ver qué funciones hay a la venta."));
@@ -66,8 +75,8 @@ public class MainActivity extends Activity {
         col.addView(login);
 
         col.addView(titulo("2 · Función"));
-        col.addView(texto("El enlace del aviso se pone aquí solo y te llega una notificación con el botón "
-                + "«ENTRAR A COMPRAR». También puedes pegarlo a mano o pulsar el enlace «Comprar» del aviso."));
+        col.addView(texto("El enlace del aviso se pone aquí solo y la app entra sola a comprar. Si quieres entrar "
+                + "otra vez, o pegar un enlace a mano, usa el botón."));
         avisoInfo = texto("");
         avisoInfo.setTypeface(Typeface.DEFAULT_BOLD);
         col.addView(avisoInfo);
@@ -113,6 +122,11 @@ public class MainActivity extends Activity {
         estadoBateria.setText(sinAhorro ? "✅ Funciona las 24 h: Android no la duerme para ahorrar batería."
                 : "⚠️ Android puede dormir la app para ahorrar batería y perder avisos: pulsa el botón y elige «Permitir».");
         estadoBateria.setTextColor(Color.parseColor(sinAhorro ? "#1E8E3E" : "#B3261E"));
+        boolean sola = Lanzador.puedeAbrirse(this);
+        estadoSola.setText(sola ? "✅ Activado: al llegar el aviso entra sola a comprar."
+                : "⚠️ Sin el permiso no puede abrirse sola: te llegará el aviso a pantalla completa"
+                + (Lanzador.pantallaCompleta(this) ? "" : " (o solo la notificación)") + " y tendrás que tocarlo.");
+        estadoSola.setTextColor(Color.parseColor(sola ? "#1E8E3E" : "#B3261E"));
         String url = Prefs.s(this, "aviso_url");
         if (!url.isEmpty()) {
             boolean usado = Prefs.get(this).getBoolean("aviso_usado", false);
@@ -163,6 +177,18 @@ public class MainActivity extends Activity {
     }
 
     /** Pide a Android que no duerma la app (así lee los avisos de Telegram a cualquier hora). */
+    /** Lleva a Ajustes para dar el permiso «Mostrar sobre otras apps» (y, en Android 14+, pantalla completa). */
+    private void pedirAbrirseSola() {
+        if (!Lanzador.puedeAbrirse(this)) {
+            try { startActivity(Lanzador.ajustesSuperponer(this)); return; }
+            catch (Exception e) { startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION)); return; }
+        }
+        if (!Lanzador.pantallaCompleta(this)) {
+            try { startActivity(Lanzador.ajustesPantallaCompleta(this)); return; } catch (Exception ignored) { }
+        }
+        Toast.makeText(this, "Ya está: entra sola al llegar el aviso", Toast.LENGTH_SHORT).show();
+    }
+
     private void pedirSinAhorro() {
         if (sinAhorroBateria()) { Toast.makeText(this, "Ya está: funciona las 24 h", Toast.LENGTH_SHORT).show(); return; }
         try {

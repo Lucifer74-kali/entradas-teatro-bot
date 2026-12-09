@@ -35,9 +35,12 @@ La primera vez manda un resumen de la programación y no repite lo que ya estaba
 - **Windows:** https://github.com/Lucifer74-kali/entradas-teatro-bot/releases/download/windows/EntradasTeatro.exe
 
 Recogen solas el enlace del aviso «¡YA A LA VENTA!» (en el móvil, leyendo la notificación de Telegram; en el PC,
-vigilando el chat del bot en una ventana de Telegram Web dentro de la app) y te avisan con el botón
-**ENTRAR A COMPRAR**. Al pulsarlo entran en la función y se paran en el **plano de butacas**; si aún no se puede
+vigilando el chat del bot en una ventana de Telegram Web dentro de la app) y **entran solas a comprar**, como si
+pulsaras **ENTRAR A COMPRAR**: entran en la función y se paran en el **plano de butacas**; si aún no se puede
 comprar o está agotado, recargan solas cada 4 segundos. Las butacas y el pago los haces tú.
+
+En el móvil, para que la app pueda abrirse sola, dale una vez el permiso **«Mostrar sobre otras apps»** con el
+botón «Permitir que se abra sola» de la app. Sin él, el aviso sale a pantalla completa y hay que tocarlo.
 
 Para probarlas: **Actions → Reenviar aviso o resumen → Run workflow → reenviar**.
 

@@ -440,7 +440,7 @@ def aviso_previo(v, slugs, now):
     url = enlace_espera(slugs)
     return (f"🟢 <b>¡YA A LA VENTA! · {esc(v['label'])}</b>\n{abre}\n\n"
             f"🎭 <b>{esc(v['de'])}</b>\n🏛️ {TEATRO}\n📅 {cuando}\n\n"
-            f"Pulsa «ENTRAR A COMPRAR» en EntradasTeatro: espera recargando y, en cuanto la función salga a la "
+            f"EntradasTeatro entra sola al recibir este aviso: espera recargando y, en cuanto la función salga a la "
             f"venta, entra sola hasta el plano de butacas. Las butacas y el pago los eliges tú.\n\n"
             f"🎟️ Comprar: <a href=\"{html.escape(url)}\">{esc(url)}</a>")
 

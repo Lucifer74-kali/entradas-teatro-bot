@@ -5,6 +5,10 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Para pedir que Android no duerma la app y lea los avisos las 24 h -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- Para que la app entre SOLA al llegar el aviso: abrirse desde segundo plano («Mostrar sobre otras apps»)
+         y, como reserva, notificación a pantalla completa (se abre sola con la pantalla apagada o bloqueada) -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
 
     <application
         android:allowBackup="false"
