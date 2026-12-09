@@ -9,6 +9,7 @@
  "initialized": true,
  "notified": [
   "ann|abonos|2026-12-22T09:30:00+01:00",
+  "ann|anticipada|2026-12-09T21:00:00+01:00",
   "ann|renovacion|2026-12-15T09:30:00+01:00",
   "ann|sueltas|2026-12-23T00:00:00+01:00",
   "open|canviarem-bolquers-segons-el-boe|4481083",
@@ -103,6 +104,12 @@
  },
  "ya_antes": {
   "abonos|2026-12-22T09:30:00+01:00": [
+   "canviarem-bolquers-segons-el-boe",
+   "caputxeta-o-per-a-qui-es-este-pastis",
+   "crematorio",
+   "el-betlem-de-la-piga"
+  ],
+  "anticipada|2026-12-09T21:00:00+01:00": [
    "canviarem-bolquers-segons-el-boe",
    "caputxeta-o-per-a-qui-es-este-pastis",
    "crematorio",
