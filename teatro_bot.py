@@ -209,6 +209,8 @@ def ventas_en_ficha(titulo, txt, ref):
          r"ENTRADAS\s+SUELTAS|ENTRADES\s+SOLTES|VENTA\s+DE\s+ENTRADAS|VENDA\s+D.ENTRADES|ENTRADAS\s+A\s+LA\s+VENTA|"
          r"ENTRADES\s+A\s+LA\s+VENDA|(?:PUESTA|SALIDA)\s+A\s+LA\s+VENTA|POSADA\s+A\s+LA\s+VENDA|"
          r"A\s+LA\s+VENTA\s+(?:A\s+PARTIR|DESDE|EL\s+\d)|A\s+LA\s+VENDA\s+(?:A\s+PARTIR|DES|EL\s+\d)"),
+        ("anticipada", "entradas (venta anticipada)",
+         r"VENTA\s+ANTICIPADA|VENDA\s+ANTICIPADA|PREVENTA|PREVENDA"),
         ("abonos", "abonos nuevos", r"NUEVOS\s+ABONOS|NOUS\s+ABONA(?:TS|MENTS)"),
         ("renovacion", "renovación de abonos", r"RENOVACI[ÓO]N\s+DE\s+ABONOS|RENOVACI[ÓO]\s+D.ABONA(?:TS|MENTS)"),
     )
@@ -216,11 +218,17 @@ def ventas_en_ficha(titulo, txt, ref):
         m = re.search(etiqueta, txt, re.I)
         if not m:
             continue
-        trozo = txt[m.end():m.end() + 220]
+        trozo = txt[m.end():m.end() + 320]
         # Corta en la siguiente etiqueta en mayúsculas (CAMBIOS:, HORARIO..., etc.)
         corte = re.search(r"\n[A-ZÁÉÍÓÚÇ' ]{6,}:?\n", trozo)
         if corte and corte.start() > 5:
             trozo = trozo[:corte.start()]
+        # Si distingue taquilla física e internet («En la taquilla del teatro… / A través de internet…»),
+        # lo que cuenta es la venta online: se usa solo esa línea.
+        online = [l for l in trozo.split("\n")
+                  if re.search(r"internet|online|en\s+l[ií]nia|en\s+l[ií]nea|taquilla\.ivc", l, re.I)]
+        if online:
+            trozo = online[0]
         d = re.search(r"(?:a\s+partir\s+del?|desde\s+el|des\s+del?|del?)?\s*(\d{1,2})(?:\s+(?:al|y|i|a)\s+\d{1,2})?\s+de\s+"
                       + mes, trozo, re.I)
         if not d:
@@ -565,9 +573,11 @@ def check(dry_run=False, now=None):
             cuando_previo += " (1 hora antes de las 00:00, por si abre a medianoche)"
         if "vis|" + base not in notified and vispera <= now < v["inicio"]:
             notified.add("vis|" + base)
-            messages.append(f"⏰ <b>Mañana abre la venta de {esc(v['label'])}</b>\n\n<b>{esc(v['de'])}</b>\n🏛️ {TEATRO}\n\n"
-                            f"{linea_venta(v)}\n\nTen EntradasTeatro abierta: {cuando_previo} te llega el aviso "
-                            f"«¡YA A LA VENTA!» con el enlace para que la app espere y entre sola en cuanto salga la función.")
+            # Si la venta es hoy mismo (p. ej. se publicó tarde), no tiene sentido el aviso de «mañana».
+            if now.astimezone(TZ).date() < v["inicio"].astimezone(TZ).date():
+                messages.append(f"⏰ <b>Mañana abre la venta de {esc(v['label'])}</b>\n\n<b>{esc(v['de'])}</b>\n🏛️ {TEATRO}\n\n"
+                                f"{linea_venta(v)}\n\nTen EntradasTeatro abierta: {cuando_previo} te llega el aviso "
+                                f"«¡YA A LA VENTA!» con el enlace para que la app espere y entre sola en cuanto salga la función.")
         # Aviso «¡YA A LA VENTA!» previo: REMINDER_MINUTES antes o, sin hora, la víspera a las HORA_SIN_HORA
         k_rem = "rem|" + base
         if REMINDER_MINUTES > 0 and k_rem not in notified and now < limite:
