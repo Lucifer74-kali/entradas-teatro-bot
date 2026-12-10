@@ -1,6 +1,5 @@
 {
  "cats": {
-  "canviarem-bolquers-segons-el-boe|4481083": "libre",
   "caputxeta-o-per-a-qui-es-este-pastis|4481084": "libre",
   "crematorio|4481081": "pocas",
   "el-betlem-de-la-piga|4591919": "libre"
@@ -29,24 +28,6 @@
   "trigesima-convocatoria-nacional-de-danza"
  ],
  "sesiones_conocidas": {
-  "canviarem-bolquers-segons-el-boe|2026-12-10": {
-   "f": {
-    "clave": "canviarem-bolquers-segons-el-boe|2026-12-10",
-    "fecha": "2026-12-10",
-    "slug": "canviarem-bolquers-segons-el-boe",
-    "titulo": "CANVIAREM BOLQUERS SEGONS EL BOE",
-    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/canviarem-bolquers-segons-el-boe/2026-12-10"
-   },
-   "s": [
-    {
-     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/canviarem-bolquers-segons-el-boe/4481083",
-     "desde": "3,00 €",
-     "hora": true,
-     "id": "4481083",
-     "inicio": "2026-12-10T19:00:00+01:00"
-    }
-   ]
-  },
   "caputxeta-o-per-a-qui-es-este-pastis|2026-12-29": {
    "f": {
     "clave": "caputxeta-o-per-a-qui-es-este-pastis|2026-12-29",
@@ -110,7 +91,6 @@
    "el-betlem-de-la-piga"
   ],
   "abonos|2026-12-22T09:30:00+01:00|abono-de-invierno-27": [
-   "canviarem-bolquers-segons-el-boe",
    "caputxeta-o-per-a-qui-es-este-pastis",
    "crematorio",
    "el-betlem-de-la-piga"
@@ -134,7 +114,6 @@
    "el-betlem-de-la-piga"
   ],
   "renovacion|2026-12-15T09:30:00+01:00|abono-de-invierno-27": [
-   "canviarem-bolquers-segons-el-boe",
    "caputxeta-o-per-a-qui-es-este-pastis",
    "crematorio",
    "el-betlem-de-la-piga"
@@ -146,7 +125,6 @@
    "el-betlem-de-la-piga"
   ],
   "sueltas|2026-12-23T00:00:00+01:00|abono-de-invierno-27": [
-   "canviarem-bolquers-segons-el-boe",
    "caputxeta-o-per-a-qui-es-este-pastis",
    "crematorio",
    "el-betlem-de-la-piga"
