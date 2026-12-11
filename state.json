@@ -2,7 +2,7 @@
  "cats": {
   "caputxeta-o-per-a-qui-es-este-pastis|4481084": "libre",
   "crematorio|4481081": "pocas",
-  "el-betlem-de-la-piga|4591919": "libre"
+  "el-betlem-de-la-piga|4591919": "pocas"
  },
  "heartbeat": "2026-12-04T17:14:14.083193+00:00",
  "initialized": true,
@@ -15,7 +15,8 @@
   "open|caputxeta-o-per-a-qui-es-este-pastis|4481084",
   "open|crematorio|4481081",
   "open|el-betlem-de-la-piga|4591919",
-  "open|el-hijo-de-la-comica-6|4481080"
+  "open|el-hijo-de-la-comica-6|4481080",
+  "pocas|el-betlem-de-la-piga|4591919"
  ],
  "programa": [
   "abono-de-invierno-27",
