@@ -1,7 +1,6 @@
 {
  "cats": {
   "caputxeta-o-per-a-qui-es-este-pastis|4481084": "libre",
-  "crematorio|4481081": "pocas",
   "el-betlem-de-la-piga|4591919": "pocas"
  },
  "heartbeat": "2026-12-11T17:15:00.831176+00:00",
@@ -47,24 +46,6 @@
     }
    ]
   },
-  "crematorio|2026-12-12": {
-   "f": {
-    "clave": "crematorio|2026-12-12",
-    "fecha": "2026-12-12",
-    "slug": "crematorio",
-    "titulo": "CREMATORIO",
-    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/crematorio/2026-12-12"
-   },
-   "s": [
-    {
-     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/crematorio/4481081",
-     "desde": "3,00 €",
-     "hora": true,
-     "id": "4481081",
-     "inicio": "2026-12-12T19:00:00+01:00"
-    }
-   ]
-  },
   "el-betlem-de-la-piga|2026-12-19": {
    "f": {
     "clave": "el-betlem-de-la-piga|2026-12-19",
@@ -93,7 +74,6 @@
   ],
   "abonos|2026-12-22T09:30:00+01:00|abono-de-invierno-27": [
    "caputxeta-o-per-a-qui-es-este-pastis",
-   "crematorio",
    "el-betlem-de-la-piga"
   ],
   "renovacion|2026-12-15T09:30:00+01:00": [
@@ -104,7 +84,6 @@
   ],
   "renovacion|2026-12-15T09:30:00+01:00|abono-de-invierno-27": [
    "caputxeta-o-per-a-qui-es-este-pastis",
-   "crematorio",
    "el-betlem-de-la-piga"
   ],
   "sueltas|2026-12-23T00:00:00+01:00": [
@@ -115,7 +94,6 @@
   ],
   "sueltas|2026-12-23T00:00:00+01:00|abono-de-invierno-27": [
    "caputxeta-o-per-a-qui-es-este-pastis",
-   "crematorio",
    "el-betlem-de-la-piga"
   ]
  }
