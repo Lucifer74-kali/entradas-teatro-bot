@@ -5,6 +5,240 @@
  },
  "heartbeat": "2026-12-11T17:15:00.831176+00:00",
  "initialized": true,
+ "lista": {
+  "abono-de-invierno-27": {
+   "f": "2026-12-22T23:59:00+01:00",
+   "l": [
+    [
+     "📅 del 15 al 22 diciembre de 2026",
+     ""
+    ],
+    [
+     "🗓️ Venta de renovación de abonos: martes 15 dic a las 09:30 h",
+     "2026-12-15T09:30:00+01:00"
+    ],
+    [
+     "🗓️ Venta de abonos nuevos: martes 22 dic a las 09:30 h",
+     "2026-12-22T09:30:00+01:00"
+    ],
+    [
+     "🗓️ Venta de entradas sueltas: miércoles 23 dic (horario habitual)",
+     "2026-12-23T00:00:00+01:00"
+    ]
+   ],
+   "n": "ABONO DE INVIERNO 27"
+  },
+  "camino-a-la-meca": {
+   "f": "2027-02-14T23:59:00+01:00",
+   "l": [
+    [
+     "📅 14 febrero de 2027",
+     ""
+    ]
+   ],
+   "n": "CAMINO A LA MECA"
+  },
+  "caputxeta-o-per-a-qui-es-este-pastis": {
+   "f": "2026-12-29T23:59:00+01:00",
+   "l": [
+    [
+     "📅 29 diciembre de 2026",
+     ""
+    ]
+   ],
+   "n": "CAPUTXETA, O PER A QUI ÉS ESTE PASTÍS"
+  },
+  "com-vaig-aprendre-a-conduir": {
+   "f": "2027-03-14T23:59:00+01:00",
+   "l": [
+    [
+     "📅 14 marzo de 2027",
+     ""
+    ]
+   ],
+   "n": "COM VAIG APRENDRE A CONDUIR"
+  },
+  "don-venim-cs": {
+   "f": "2027-01-28T23:59:00+01:00",
+   "l": [
+    [
+     "📅 28 enero de 2027",
+     ""
+    ]
+   ],
+   "n": "D’ON VENIM"
+  },
+  "el-betlem-de-la-piga-2026": {
+   "f": "2026-12-19T23:59:00+01:00",
+   "l": [
+    [
+     "📅 19 diciembre de 2026",
+     ""
+    ]
+   ],
+   "n": "EL BETLEM DE LA PIGÀ 2026"
+  },
+  "el-bosque-de-coco": {
+   "f": "2027-01-09T23:59:00+01:00",
+   "l": [
+    [
+     "📅 09 enero de 2027",
+     ""
+    ]
+   ],
+   "n": "EL BOSQUE DE COCO"
+  },
+  "el-nudo-gordiano-27": {
+   "f": "2027-03-20T23:59:00+01:00",
+   "l": [
+    [
+     "📅 20 marzo de 2027",
+     ""
+    ]
+   ],
+   "n": "EL NUDO GORDIANO"
+  },
+  "el-passaport-del-teatre": {
+   "f": "2027-05-08T23:59:00+02:00",
+   "l": [
+    [
+     "📅 del 07 noviembre de 2026 al 08 mayo de 2027",
+     ""
+    ]
+   ],
+   "n": "EL PASSAPORT DEL TEATRE"
+  },
+  "eureka": {
+   "f": "2027-02-21T23:59:00+01:00",
+   "l": [
+    [
+     "📅 21 febrero de 2027",
+     ""
+    ]
+   ],
+   "n": "EUREKA"
+  },
+  "fabiolo-el-genoma-del-pavo": {
+   "f": "2027-02-18T23:59:00+01:00",
+   "l": [
+    [
+     "📅 18 febrero de 2027",
+     ""
+    ]
+   ],
+   "n": "FABIOLO “EL GENOMA DEL PAVO”"
+  },
+  "farsa-y-licencia-de-la-reina-castiza": {
+   "f": "2027-01-10T23:59:00+01:00",
+   "l": [
+    [
+     "📅 10 enero de 2027",
+     ""
+    ]
+   ],
+   "n": "FARSA Y LICENCIA DE LA REINA CASTIZA"
+  },
+  "fosca": {
+   "f": "2027-02-13T23:59:00+01:00",
+   "l": [
+    [
+     "📅 13 febrero de 2027",
+     ""
+    ]
+   ],
+   "n": "FOSCA"
+  },
+  "grito-hovik-keuchkerian": {
+   "f": "2027-01-14T23:59:00+01:00",
+   "l": [
+    [
+     "📅 14 enero de 2027",
+     ""
+    ]
+   ],
+   "n": "GRITO – Hovik Keuchkerian"
+  },
+  "ignatius-farray-el-fascismo-del-bueno": {
+   "f": "2027-03-18T23:59:00+01:00",
+   "l": [
+    [
+     "📅 18 marzo de 2027",
+     ""
+    ]
+   ],
+   "n": "IGNATIUS FARRAY “EL FASCISMO DEL BUENO”"
+  },
+  "komunumo-un-vuelo-entre-generaciones": {
+   "f": "2027-03-13T23:59:00+01:00",
+   "l": [
+    [
+     "📅 13 marzo de 2027",
+     ""
+    ]
+   ],
+   "n": "KOMUNUMO, UN VUELO ENTRE GENERACIONES"
+  },
+  "leonora-cs": {
+   "f": "2027-01-24T23:59:00+01:00",
+   "l": [
+    [
+     "📅 24 enero de 2027",
+     ""
+    ]
+   ],
+   "n": "LEONORA"
+  },
+  "morning-sun": {
+   "f": "2027-01-17T23:59:00+01:00",
+   "l": [
+    [
+     "📅 17 enero de 2027",
+     ""
+    ]
+   ],
+   "n": "MORNING SUN"
+  },
+  "original-greek": {
+   "f": "2027-02-04T23:59:00+01:00",
+   "l": [
+    [
+     "📅 04 febrero de 2027",
+     ""
+    ]
+   ],
+   "n": "ORIGINAL GREEK"
+  },
+  "panorama-des-del-pont": {
+   "f": "2027-02-07T23:59:00+01:00",
+   "l": [
+    [
+     "📅 07 febrero de 2027",
+     ""
+    ]
+   ],
+   "n": "PANORAMA DES DEL PONT"
+  },
+  "retrobaments": {
+   "f": "2027-03-25T23:59:00+01:00",
+   "l": [
+    [
+     "📅 25 marzo de 2027",
+     ""
+    ]
+   ],
+   "n": "RETROBAMENTS"
+  },
+  "tres": {
+   "f": "2027-03-03T23:59:00+01:00",
+   "l": [
+    [
+     "📅 03 marzo de 2027",
+     ""
+    ]
+   ],
+   "n": "TRES"
+  }
+ },
  "notified": [
   "ann|abonos|2026-12-22T09:30:00+01:00",
   "ann|anticipada|2026-12-09T21:00:00+01:00",
