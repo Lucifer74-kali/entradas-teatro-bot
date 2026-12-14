@@ -14,6 +14,7 @@ Funciona igual que el bot de entradas del Real Madrid (repositorio `rm-entradas-
 | 🟢 ¡YA A LA VENTA! | La función aparece en la taquilla online, con el enlace **Comprar** directo al plano de butacas y las butacas libres |
 | ⚠️ Últimas entradas | Quedan 20 butacas o menos |
 | 🔴 Agotado | No queda ninguna butaca |
+| 🔄 Información actualizada | Cuando cambia la programación (función nueva o quitada, cambio de fechas o de las fechas de venta): te manda lo que ha cambiado y la lista completa |
 | 🟢 ¡VUELVE A HABER ENTRADAS! | Se libera alguna butaca de una función agotada |
 
 El bot mira la web **cada minuto**, las 24 horas, en GitHub Actions (workflow *Vigilar entradas…*).
