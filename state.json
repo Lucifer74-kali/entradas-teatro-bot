@@ -14,10 +14,6 @@
      ""
     ],
     [
-     "🗓️ Venta de renovación de abonos: martes 15 dic a las 09:30 h",
-     "2026-12-15T09:30:00+01:00"
-    ],
-    [
      "🗓️ Venta de abonos nuevos: martes 22 dic a las 09:30 h",
      "2026-12-22T09:30:00+01:00"
     ],
@@ -166,7 +162,7 @@
      ""
     ]
    ],
-   "n": "IGNATIUS FARRAY “EL FASCISMO DEL BUENO”"
+   "n": "IGNATIUS FARRAY “FASCISMO DEL BUENO”"
   },
   "komunumo-un-vuelo-entre-generaciones": {
    "f": "2027-03-13T23:59:00+01:00",
@@ -239,7 +235,6 @@
    "n": "TRES"
   }
  },
- "lista_pend": "03e30d6d7902",
  "notified": [
   "ann|abonos|2026-12-22T09:30:00+01:00",
   "ann|anticipada|2026-12-09T21:00:00+01:00",
