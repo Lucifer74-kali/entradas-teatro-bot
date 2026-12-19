@@ -1,7 +1,6 @@
 {
  "cats": {
-  "caputxeta-o-per-a-qui-es-este-pastis|4481084": "libre",
-  "el-betlem-de-la-piga|4591919": "pocas"
+  "caputxeta-o-per-a-qui-es-este-pastis|4481084": "libre"
  },
  "heartbeat": "2026-12-18T17:15:33.065215+00:00",
  "initialized": true,
@@ -295,24 +294,6 @@
      "inicio": "2026-12-29T18:00:00+01:00"
     }
    ]
-  },
-  "el-betlem-de-la-piga|2026-12-19": {
-   "f": {
-    "clave": "el-betlem-de-la-piga|2026-12-19",
-    "fecha": "2026-12-19",
-    "slug": "el-betlem-de-la-piga",
-    "titulo": "EL BETLEM DE LA PIGÀ 2026",
-    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/el-betlem-de-la-piga/2026-12-19"
-   },
-   "s": [
-    {
-     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/el-betlem-de-la-piga/4591919",
-     "desde": "5,00 €",
-     "hora": true,
-     "id": "4591919",
-     "inicio": "2026-12-19T20:00:00+01:00"
-    }
-   ]
   }
  },
  "ya_antes": {
@@ -323,8 +304,7 @@
    "el-betlem-de-la-piga"
   ],
   "abonos|2026-12-22T09:30:00+01:00|abono-de-invierno-27": [
-   "caputxeta-o-per-a-qui-es-este-pastis",
-   "el-betlem-de-la-piga"
+   "caputxeta-o-per-a-qui-es-este-pastis"
   ],
   "sueltas|2026-12-23T00:00:00+01:00": [
    "canviarem-bolquers-segons-el-boe",
@@ -333,8 +313,7 @@
    "el-betlem-de-la-piga"
   ],
   "sueltas|2026-12-23T00:00:00+01:00|abono-de-invierno-27": [
-   "caputxeta-o-per-a-qui-es-este-pastis",
-   "el-betlem-de-la-piga"
+   "caputxeta-o-per-a-qui-es-este-pastis"
   ]
  }
 }
