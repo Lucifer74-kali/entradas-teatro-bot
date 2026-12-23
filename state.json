@@ -1,6 +1,15 @@
 {
  "cats": {
-  "caputxeta-o-per-a-qui-es-este-pastis|4481084": "libre"
+  "camino-a-la-meca-7|4592013": "libre",
+  "caputxeta-o-per-a-qui-es-este-pastis|4481084": "libre",
+  "el-bosque-de-coco-familiar|4592213": "libre",
+  "eureka-5|4592007": "libre",
+  "farsa-y-licencia-de-la-reina-castiza|4592011": "libre",
+  "fosca-familiar|4592208": "libre",
+  "leonora-3|4592012": "libre",
+  "morning-sun|4592010": "libre",
+  "original-greek|4592215": "libre",
+  "panorama-des-del-pont|4592009": "libre"
  },
  "heartbeat": "2026-12-18T17:15:33.065215+00:00",
  "initialized": true,
@@ -239,11 +248,20 @@
   "ann|anticipada|2026-12-09T21:00:00+01:00",
   "ann|renovacion|2026-12-15T09:30:00+01:00",
   "ann|sueltas|2026-12-23T00:00:00+01:00",
+  "open|camino-a-la-meca-7|4592013",
   "open|canviarem-bolquers-segons-el-boe|4481083",
   "open|caputxeta-o-per-a-qui-es-este-pastis|4481084",
   "open|crematorio|4481081",
   "open|el-betlem-de-la-piga|4591919",
+  "open|el-bosque-de-coco-familiar|4592213",
   "open|el-hijo-de-la-comica-6|4481080",
+  "open|eureka-5|4592007",
+  "open|farsa-y-licencia-de-la-reina-castiza|4592011",
+  "open|fosca-familiar|4592208",
+  "open|leonora-3|4592012",
+  "open|morning-sun|4592010",
+  "open|original-greek|4592215",
+  "open|panorama-des-del-pont|4592009",
   "pocas|el-betlem-de-la-piga|4591919",
   "rem|renovacion|2026-12-15T09:30:00+01:00|abono-de-invierno-27",
   "rem|sueltas|2026-12-23T00:00:00+01:00|abono-de-invierno-27",
@@ -280,6 +298,24 @@
   "trigesima-convocatoria-nacional-de-danza"
  ],
  "sesiones_conocidas": {
+  "camino-a-la-meca-7|2027-02-14": {
+   "f": {
+    "clave": "camino-a-la-meca-7|2027-02-14",
+    "fecha": "2027-02-14",
+    "slug": "camino-a-la-meca-7",
+    "titulo": "CAMINO A LA MECA",
+    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/camino-a-la-meca-7/2027-02-14"
+   },
+   "s": [
+    {
+     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/camino-a-la-meca-7/4592013",
+     "desde": "3,00 €",
+     "hora": true,
+     "id": "4592013",
+     "inicio": "2027-02-14T19:00:00+01:00"
+    }
+   ]
+  },
   "caputxeta-o-per-a-qui-es-este-pastis|2026-12-29": {
    "f": {
     "clave": "caputxeta-o-per-a-qui-es-este-pastis|2026-12-29",
@@ -295,6 +331,150 @@
      "hora": true,
      "id": "4481084",
      "inicio": "2026-12-29T18:00:00+01:00"
+    }
+   ]
+  },
+  "el-bosque-de-coco-familiar|2027-01-09": {
+   "f": {
+    "clave": "el-bosque-de-coco-familiar|2027-01-09",
+    "fecha": "2027-01-09",
+    "slug": "el-bosque-de-coco-familiar",
+    "titulo": "EL BOSQUE DE COCO",
+    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/el-bosque-de-coco-familiar/2027-01-09"
+   },
+   "s": [
+    {
+     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/el-bosque-de-coco-familiar/4592213",
+     "desde": "2,00 €",
+     "hora": true,
+     "id": "4592213",
+     "inicio": "2027-01-09T18:00:00+01:00"
+    }
+   ]
+  },
+  "eureka-5|2027-02-21": {
+   "f": {
+    "clave": "eureka-5|2027-02-21",
+    "fecha": "2027-02-21",
+    "slug": "eureka-5",
+    "titulo": "EUREKA",
+    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/eureka-5/2027-02-21"
+   },
+   "s": [
+    {
+     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/eureka-5/4592007",
+     "desde": "3,00 €",
+     "hora": true,
+     "id": "4592007",
+     "inicio": "2027-02-21T19:00:00+01:00"
+    }
+   ]
+  },
+  "farsa-y-licencia-de-la-reina-castiza|2027-01-10": {
+   "f": {
+    "clave": "farsa-y-licencia-de-la-reina-castiza|2027-01-10",
+    "fecha": "2027-01-10",
+    "slug": "farsa-y-licencia-de-la-reina-castiza",
+    "titulo": "FARSA Y LICENCIA DE LA REINA CASTIZA",
+    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/farsa-y-licencia-de-la-reina-castiza/2027-01-10"
+   },
+   "s": [
+    {
+     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/farsa-y-licencia-de-la-reina-castiza/4592011",
+     "desde": "3,00 €",
+     "hora": true,
+     "id": "4592011",
+     "inicio": "2027-01-10T19:00:00+01:00"
+    }
+   ]
+  },
+  "fosca-familiar|2027-02-13": {
+   "f": {
+    "clave": "fosca-familiar|2027-02-13",
+    "fecha": "2027-02-13",
+    "slug": "fosca-familiar",
+    "titulo": "FOSCA",
+    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/fosca-familiar/2027-02-13"
+   },
+   "s": [
+    {
+     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/fosca-familiar/4592208",
+     "desde": "2,00 €",
+     "hora": true,
+     "id": "4592208",
+     "inicio": "2027-02-13T18:00:00+01:00"
+    }
+   ]
+  },
+  "leonora-3|2027-01-24": {
+   "f": {
+    "clave": "leonora-3|2027-01-24",
+    "fecha": "2027-01-24",
+    "slug": "leonora-3",
+    "titulo": "LEONORA",
+    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/leonora-3/2027-01-24"
+   },
+   "s": [
+    {
+     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/leonora-3/4592012",
+     "desde": "3,00 €",
+     "hora": true,
+     "id": "4592012",
+     "inicio": "2027-01-24T19:00:00+01:00"
+    }
+   ]
+  },
+  "morning-sun|2027-01-17": {
+   "f": {
+    "clave": "morning-sun|2027-01-17",
+    "fecha": "2027-01-17",
+    "slug": "morning-sun",
+    "titulo": "MORNING SUN",
+    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/morning-sun/2027-01-17"
+   },
+   "s": [
+    {
+     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/morning-sun/4592010",
+     "desde": "3,00 €",
+     "hora": true,
+     "id": "4592010",
+     "inicio": "2027-01-17T19:00:00+01:00"
+    }
+   ]
+  },
+  "original-greek|2027-02-04": {
+   "f": {
+    "clave": "original-greek|2027-02-04",
+    "fecha": "2027-02-04",
+    "slug": "original-greek",
+    "titulo": "ORIGINAL GREEK",
+    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/original-greek/2027-02-04"
+   },
+   "s": [
+    {
+     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/original-greek/4592215",
+     "desde": "3,00 €",
+     "hora": true,
+     "id": "4592215",
+     "inicio": "2027-02-04T19:00:00+01:00"
+    }
+   ]
+  },
+  "panorama-des-del-pont|2027-02-07": {
+   "f": {
+    "clave": "panorama-des-del-pont|2027-02-07",
+    "fecha": "2027-02-07",
+    "slug": "panorama-des-del-pont",
+    "titulo": "PANORAMA DES DEL PONT",
+    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/panorama-des-del-pont/2027-02-07"
+   },
+   "s": [
+    {
+     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/panorama-des-del-pont/4592009",
+     "desde": "3,00 €",
+     "hora": true,
+     "id": "4592009",
+     "inicio": "2027-02-07T19:00:00+01:00"
     }
    ]
   }
