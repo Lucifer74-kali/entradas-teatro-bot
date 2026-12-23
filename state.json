@@ -13,6 +13,7 @@
   "morning-sun|4592010": "libre",
   "original-greek|4592215": "libre",
   "panorama-des-del-pont|4592009": "libre",
+  "retrobaments|4592211": "libre",
   "tres-4|4592160": "libre"
  },
  "heartbeat": "2026-12-18T17:15:33.065215+00:00",
@@ -269,6 +270,7 @@
   "open|morning-sun|4592010",
   "open|original-greek|4592215",
   "open|panorama-des-del-pont|4592009",
+  "open|retrobaments|4592211",
   "open|tres-4|4592160",
   "pocas|el-betlem-de-la-piga|4591919",
   "rem|renovacion|2026-12-15T09:30:00+01:00|abono-de-invierno-27",
@@ -537,6 +539,24 @@
      "hora": true,
      "id": "4592009",
      "inicio": "2027-02-07T19:00:00+01:00"
+    }
+   ]
+  },
+  "retrobaments|2027-03-25": {
+   "f": {
+    "clave": "retrobaments|2027-03-25",
+    "fecha": "2027-03-25",
+    "slug": "retrobaments",
+    "titulo": "RETROBAMENTS",
+    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/retrobaments/2027-03-25"
+   },
+   "s": [
+    {
+     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/retrobaments/4592211",
+     "desde": "3,00 €",
+     "hora": true,
+     "id": "4592211",
+     "inicio": "2027-03-25T19:00:00+01:00"
     }
    ]
   },
