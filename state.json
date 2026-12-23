@@ -2,14 +2,18 @@
  "cats": {
   "camino-a-la-meca-7|4592013": "libre",
   "caputxeta-o-per-a-qui-es-este-pastis|4481084": "libre",
+  "com-vaig-aprendre-a-conduir|4592015": "libre",
   "el-bosque-de-coco-familiar|4592213": "libre",
+  "el-nudo-gordiano-1|4592008": "libre",
   "eureka-5|4592007": "libre",
   "farsa-y-licencia-de-la-reina-castiza|4592011": "libre",
   "fosca-familiar|4592208": "libre",
+  "komunumo-familiar|4592209": "libre",
   "leonora-3|4592012": "libre",
   "morning-sun|4592010": "libre",
   "original-greek|4592215": "libre",
-  "panorama-des-del-pont|4592009": "libre"
+  "panorama-des-del-pont|4592009": "libre",
+  "tres-4|4592160": "libre"
  },
  "heartbeat": "2026-12-18T17:15:33.065215+00:00",
  "initialized": true,
@@ -251,17 +255,21 @@
   "open|camino-a-la-meca-7|4592013",
   "open|canviarem-bolquers-segons-el-boe|4481083",
   "open|caputxeta-o-per-a-qui-es-este-pastis|4481084",
+  "open|com-vaig-aprendre-a-conduir|4592015",
   "open|crematorio|4481081",
   "open|el-betlem-de-la-piga|4591919",
   "open|el-bosque-de-coco-familiar|4592213",
   "open|el-hijo-de-la-comica-6|4481080",
+  "open|el-nudo-gordiano-1|4592008",
   "open|eureka-5|4592007",
   "open|farsa-y-licencia-de-la-reina-castiza|4592011",
   "open|fosca-familiar|4592208",
+  "open|komunumo-familiar|4592209",
   "open|leonora-3|4592012",
   "open|morning-sun|4592010",
   "open|original-greek|4592215",
   "open|panorama-des-del-pont|4592009",
+  "open|tres-4|4592160",
   "pocas|el-betlem-de-la-piga|4591919",
   "rem|renovacion|2026-12-15T09:30:00+01:00|abono-de-invierno-27",
   "rem|sueltas|2026-12-23T00:00:00+01:00|abono-de-invierno-27",
@@ -334,6 +342,24 @@
     }
    ]
   },
+  "com-vaig-aprendre-a-conduir|2027-03-14": {
+   "f": {
+    "clave": "com-vaig-aprendre-a-conduir|2027-03-14",
+    "fecha": "2027-03-14",
+    "slug": "com-vaig-aprendre-a-conduir",
+    "titulo": "COM VAIG APRENDRE A CONDUIR",
+    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/com-vaig-aprendre-a-conduir/2027-03-14"
+   },
+   "s": [
+    {
+     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/com-vaig-aprendre-a-conduir/4592015",
+     "desde": "3,00 €",
+     "hora": true,
+     "id": "4592015",
+     "inicio": "2027-03-14T19:00:00+01:00"
+    }
+   ]
+  },
   "el-bosque-de-coco-familiar|2027-01-09": {
    "f": {
     "clave": "el-bosque-de-coco-familiar|2027-01-09",
@@ -349,6 +375,24 @@
      "hora": true,
      "id": "4592213",
      "inicio": "2027-01-09T18:00:00+01:00"
+    }
+   ]
+  },
+  "el-nudo-gordiano-1|2027-03-20": {
+   "f": {
+    "clave": "el-nudo-gordiano-1|2027-03-20",
+    "fecha": "2027-03-20",
+    "slug": "el-nudo-gordiano-1",
+    "titulo": "EL NUDO GORDIANO",
+    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/el-nudo-gordiano-1/2027-03-20"
+   },
+   "s": [
+    {
+     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/el-nudo-gordiano-1/4592008",
+     "desde": "3,00 €",
+     "hora": true,
+     "id": "4592008",
+     "inicio": "2027-03-20T19:00:00+01:00"
     }
    ]
   },
@@ -403,6 +447,24 @@
      "hora": true,
      "id": "4592208",
      "inicio": "2027-02-13T18:00:00+01:00"
+    }
+   ]
+  },
+  "komunumo-familiar|2027-03-13": {
+   "f": {
+    "clave": "komunumo-familiar|2027-03-13",
+    "fecha": "2027-03-13",
+    "slug": "komunumo-familiar",
+    "titulo": "KOMUNUMO, UN VUELO ENTRE GENERACIONES",
+    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/komunumo-familiar/2027-03-13"
+   },
+   "s": [
+    {
+     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/komunumo-familiar/4592209",
+     "desde": "2,00 €",
+     "hora": true,
+     "id": "4592209",
+     "inicio": "2027-03-13T18:00:00+01:00"
     }
    ]
   },
@@ -475,6 +537,24 @@
      "hora": true,
      "id": "4592009",
      "inicio": "2027-02-07T19:00:00+01:00"
+    }
+   ]
+  },
+  "tres-4|2027-03-03": {
+   "f": {
+    "clave": "tres-4|2027-03-03",
+    "fecha": "2027-03-03",
+    "slug": "tres-4",
+    "titulo": "TRES",
+    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/tres-4/2027-03-03"
+   },
+   "s": [
+    {
+     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/tres-4/4592160",
+     "desde": "3,00 €",
+     "hora": true,
+     "id": "4592160",
+     "inicio": "2027-03-03T19:00:00+01:00"
     }
    ]
   }
