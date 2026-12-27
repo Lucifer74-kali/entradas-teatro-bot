@@ -3,6 +3,7 @@
   "camino-a-la-meca-7|4592013": "libre",
   "caputxeta-o-per-a-qui-es-este-pastis|4481084": "libre",
   "com-vaig-aprendre-a-conduir|4592015": "libre",
+  "d-on-venim|4592157": "libre",
   "el-bosque-de-coco-familiar|4592213": "libre",
   "el-nudo-gordiano-1|4592008": "libre",
   "eureka-5|4592007": "libre",
@@ -258,6 +259,7 @@
   "open|caputxeta-o-per-a-qui-es-este-pastis|4481084",
   "open|com-vaig-aprendre-a-conduir|4592015",
   "open|crematorio|4481081",
+  "open|d-on-venim|4592157",
   "open|el-betlem-de-la-piga|4591919",
   "open|el-bosque-de-coco-familiar|4592213",
   "open|el-hijo-de-la-comica-6|4481080",
@@ -359,6 +361,24 @@
      "hora": true,
      "id": "4592015",
      "inicio": "2027-03-14T19:00:00+01:00"
+    }
+   ]
+  },
+  "d-on-venim|2027-01-28": {
+   "f": {
+    "clave": "d-on-venim|2027-01-28",
+    "fecha": "2027-01-28",
+    "slug": "d-on-venim",
+    "titulo": "D'ON VENIM",
+    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/d-on-venim/2027-01-28"
+   },
+   "s": [
+    {
+     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/d-on-venim/4592157",
+     "desde": "3,00 €",
+     "hora": true,
+     "id": "4592157",
+     "inicio": "2027-01-28T19:00:00+01:00"
     }
    ]
   },
