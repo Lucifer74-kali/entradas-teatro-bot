@@ -1,7 +1,6 @@
 {
  "cats": {
   "camino-a-la-meca-7|4592013": "libre",
-  "caputxeta-o-per-a-qui-es-este-pastis|4481084": "libre",
   "com-vaig-aprendre-a-conduir|4592015": "libre",
   "d-on-venim|4592157": "libre",
   "el-bosque-de-coco-familiar|4592213": "libre",
@@ -325,24 +324,6 @@
      "hora": true,
      "id": "4592013",
      "inicio": "2027-02-14T19:00:00+01:00"
-    }
-   ]
-  },
-  "caputxeta-o-per-a-qui-es-este-pastis|2026-12-29": {
-   "f": {
-    "clave": "caputxeta-o-per-a-qui-es-este-pastis|2026-12-29",
-    "fecha": "2026-12-29",
-    "slug": "caputxeta-o-per-a-qui-es-este-pastis",
-    "titulo": "CAPUTXETA, O PER A QUI ÉS ESTE PASTÍS",
-    "url_fecha": "https://taquilla.ivc.gva.es/es/entradas/caputxeta-o-per-a-qui-es-este-pastis/2026-12-29"
-   },
-   "s": [
-    {
-     "compra": "https://taquilla.ivc.gva.es/es/entradas/numeradas/caputxeta-o-per-a-qui-es-este-pastis/4481084",
-     "desde": "4,00 €",
-     "hora": true,
-     "id": "4481084",
-     "inicio": "2026-12-29T18:00:00+01:00"
     }
    ]
   },
